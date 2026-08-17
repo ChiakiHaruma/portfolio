@@ -3,221 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio - Pixel Focus</title>
+<title>Aki - Pixel Artist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg-outside: #5a4b5c;          /* Muted purple background */
-    --win-border: #4a2e22;          /* Outer dark border color */
-    --win-body-bg: #2d1d18;        /* Main dark brown container background */
-    --card-bg: #805742;            /* Light brown card background */
-    --card-border: #4a2e22;        /* Inner card borders */
-    --text-white: #ffffff;          /* Pixelated white text */
-    --text-muted: #d6bead;         /* Soft warm tone for text */
-    --accent: #b88764;
+    --bg:            #2b1c14;   /* warm dark brown page background */
+    --bg-banner-a:   #6e4a30;   /* warm brown glow center */
+    --bg-banner-b:   #2f1e15;   /* glow falloff */
+    --card-bg:       #43301f;   /* thumbnail card resting bg */
+    --card-border:   #6b4a32;   /* card edge */
+    --accent:        #d8b384;   /* light tan accent */
+    --accent-dim:    #b98a5e;
+    --text-white:    #faf5ec;
+    --text-muted:    #d9c3a8;
+    --text-faint:    #b0906e;
+    --pill-bg:       #faf5ec;
+    --pill-text:     #2b1c14;
   }
 
   html, body {
     width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+    min-height: 100%;
   }
 
   body {
     font-family: 'DM Mono', monospace;
-    background: var(--bg-outside);
+    background: var(--bg);
     color: var(--text-white);
-    display: flex;
   }
 
-  /* ── FULLSCREEN CONTAINER ── */
-  .pixel-window {
-    width: 100vw;
-    height: 100vh;
-    background: var(--win-body-bg);
-    border: 6px solid var(--win-border);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  /* ── SCROLLABLE CONTENT BODY ── */
-  .window-content {
-    flex: 1;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    overflow-y: auto;
-  }
-
-  /* Custom Pixel Scrollbar */
-  .window-content::-webkit-scrollbar {
-    width: 14px;
-  }
-  .window-content::-webkit-scrollbar-track {
-    background: var(--win-body-bg);
-    border-left: 3px solid var(--win-border);
-  }
-  .window-content::-webkit-scrollbar-thumb {
-    background: var(--card-bg);
-    border: 3px solid var(--win-border);
-  }
-
-  /* ── TOP SECTION: CONTAINER WITH PFP, NAME & ABOUT (MATCHING SKETCH) ── */
-  .profile-outer-card {
-    background: var(--card-bg);
-    border: 4px solid var(--card-border);
-    padding: 1.25rem;
-    border-radius: 4px;
-    display: flex;
-    gap: 1.25rem;
-    align-items: center;
+  /* ── BANNER ── */
+  .banner {
+    position: relative;
     width: 100%;
+    height: 480px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 1035px 483px at 50% -10%, var(--bg-banner-a) 0%, var(--bg-banner-b) 45%, var(--bg) 78%);
+  }
+
+  .banner-noise {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+  }
+
+  /* Centered banner artwork with soft fade into the page background */
+  .banner-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .banner-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .banner-showcase {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 21px 39px rgba(0,0,0,0.5)) drop-shadow(0 0 46px rgba(216,179,132,0.22));
+    animation: float 0s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50%      { transform: translate(-50%, -50%) translateY(-12px); }
+  }
+
+  /* Social row, top-right of banner */
+  .socials {
+    position: absolute;
+    top: 30px;
+    right: 46px;
+    display: flex;
+    gap: 25px;
+    z-index: 2;
+  }
+
+  .social-btn {
+    color: var(--text-white);
+    opacity: 0.85;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .social-btn:hover { opacity: 1; transform: translateY(-2px); }
+  .social-btn svg { width: 25px; height: 25px; display: block; }
+
+  /* Profile block, sits in normal flow directly below the banner */
+  .profile-block {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    padding: 30px 46px 0;
     max-width: 1400px;
     margin: 0 auto;
   }
 
-  /* Large Circular PFP */
-  .avatar-container {
-    width: 140px;
-    height: 140px;
-    border-radius: 20%;
-    background: var(--win-body-bg);
-    border: 4px solid var(--win-border);
+  .avatar {
+    width: 106px;
+    height: 106px;
+    border-radius: 21px;
+    background: var(--card-bg);
+    border: 3px solid var(--card-border);
     overflow: hidden;
     flex-shrink: 0;
+    box-shadow: 0 9px 23px rgba(0,0,0,0.45);
   }
 
-  .avatar-img {
+  .avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transform: scale(1.35);
-  }
-
-  /* Right Side Container (NAME & About/Background) */
-  .profile-details {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .name-box {
-    background: var(--win-body-bg);
-    border: 3px solid var(--card-border);
-    padding: 0.75rem 1rem;
-    border-radius: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    image-rendering: pixelated;
   }
 
   .profile-name {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 1.1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.725rem;
     color: var(--text-white);
+    letter-spacing: -0.01em;
   }
 
   .profile-sub {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-  }
-
-  .about-box {
-    background: var(--win-body-bg);
-    border: 3px solid var(--card-border);
-    padding: 1rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .socials {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .social-btn {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 0.6rem;
-    text-decoration: none;
-    color: var(--text-white);
-    background: var(--card-bg);
-    padding: 0.4rem 0.75rem;
-    border: 2px solid var(--card-border);
-    transition: background 0.2s;
-  }
-
-  .social-btn:hover {
-    background: var(--accent);
-  }
-
-  /* ── WORK SECTIONS BY RATIO (1x1, 2x1, 16x9) ── */
-  .work-container {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .ratio-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .ratio-title {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 0.9rem;
-    color: var(--text-white);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 7px;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    margin-top: 6px;
   }
 
-  /* Work Grid per Ratio Row */
+  /* ── PAGE CONTENT ── */
+  .page-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 46px 69px;
+  }
+
+  .about-line {
+    max-width: 644px;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 39px;
+  }
+
+  /* Filter row */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 34px;
+  }
+
+  .filter-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .pill {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+    padding: 11px 23px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .pill.active {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border-color: transparent;
+  }
+
+  .pill:not(.active):hover {
+    border-color: var(--accent-dim);
+    color: var(--text-white);
+  }
+
+  .category-pill {
+    display: none;
+  }
+
+  .filter-left.expanded .category-pill {
+    display: inline-flex;
+  }
+
+  .pill-add {
+    width: 39px;
+    height: 39px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .pill-add:hover {
+    color: var(--text-white);
+    border-color: var(--accent-dim);
+  }
+
+  .filter-left.expanded .pill-add {
+    transform: rotate(45deg);
+  }
+
+  .sort-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 9px 18px;
+    border-radius: 999px;
+  }
+
+  /* Section header */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.32rem;
+    color: var(--text-white);
+  }
+
+  .section-title .count {
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+    font-size: 0.92rem;
+    color: var(--text-faint);
+  }
+
+  /* Work grid */
   .work-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    width: 100%;
+    gap: 16px;
   }
 
   .work-card {
     background: var(--card-bg);
-    border: 4px solid var(--card-border);
-    border-radius: 4px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    aspect-ratio: 2 / 1;
     position: relative;
     overflow: hidden;
     cursor: zoom-in;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
-
-  /* Aspect Ratios */
-  .ratio-1x1 { aspect-ratio: 1 / 1; }
-  .ratio-2x1 { aspect-ratio: 2 / 1; }
-  .ratio-16x9 { aspect-ratio: 16 / 9; }
 
   .work-card:hover {
     transform: translateY(-3px);
-    border-color: var(--text-white);
+    border-color: var(--accent-dim);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
   }
 
   .card-img {
@@ -231,39 +310,50 @@
   .card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(33,21,16,0.95) 0%, transparent 80%);
-    padding: 0.75rem;
+    background: linear-gradient(to top, rgba(30,19,12,0.94) 0%, transparent 65%);
+    padding: 0.69rem 0.75rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.15s ease;
   }
 
+  .work-card:hover .card-overlay { opacity: 1; }
+
   .card-title {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 0.7rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.83rem;
     color: var(--text-white);
   }
 
   .card-desc {
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     color: var(--text-muted);
-    margin-top: 0.25rem;
+    margin-top: 2px;
   }
 
-  /* Mobile Responsive Adjustments */
+  /* Mobile */
   @media (max-width: 768px) {
-    .profile-outer-card { flex-direction: column; align-items: flex-start; }
-    .avatar-container { width: 100px; height: 100px; }
-    .work-grid { grid-template-columns: 1fr; }
+    .banner { height: 256px; }
+    .banner-art { width: 100%; aspect-ratio: 3 / 1; }
+    .banner-showcase { width: 100%; height: 100%; object-fit: contain; }
+    .socials { top: 21px; right: 23px; gap: 18px; }
+    .profile-block { padding: 23px 23px 0; }
+    .avatar { width: 83px; height: 83px; }
+    .profile-name { font-size: 1.38rem; }
+    .page-content { padding: 23px 23px 51px; }
+    .work-grid { grid-template-columns: 1fr; gap: 12px; }
   }
 
-  /* ── LIGHTBOX ZOOM ── */
+  /* ── LIGHTBOX ── */
   #lightbox {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(33,21,16,0.92);
+    background: rgba(30,19,12,0.9);
     align-items: center;
     justify-content: center;
     padding: 1.5rem;
@@ -275,355 +365,303 @@
     position: relative;
     max-width: 90vw;
     background: var(--card-bg);
-    border: 4px solid var(--win-border);
-    padding: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 1.15rem;
   }
 
   #lightbox-img {
     max-width: 80vw;
     max-height: 70vh;
     display: block;
+    border-radius: 9px;
     image-rendering: pixelated;
   }
 
   #lightbox-close {
     position: absolute;
-    top: -12px;
-    right: -12px;
-    width: 28px;
-    height: 28px;
-    background: var(--win-body-bg);
-    border: 2px solid var(--text-white);
-    color: var(--text-white);
-    font-family: 'Press Start 2P', cursive;
-    font-size: 0.7rem;
+    top: -16px;
+    right: -16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    border: none;
+    color: var(--pill-text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
     cursor: pointer;
   }
 
-  #lightbox-meta {
-    margin-top: 0.75rem;
-  }
+  #lightbox-meta { margin-top: 0.86rem; }
 
   #lightbox-title {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 0.8rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.09rem;
   }
 
   #lightbox-desc {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
-    margin-top: 0.25rem;
+    margin-top: 0.29rem;
   }
 </style>
 </head>
 <body>
 
-<div class="pixel-window">
-  <div class="window-content">
-    
-    <!-- TOP SECTION: HEADER BOX (PFP LEFT, NAME & ABOUT RIGHT) -->
-    <section class="profile-outer-card">
-      <div class="avatar-container">
-        <img src="image/profile/chiaki_profile.png" alt="Aki avatar" class="avatar-img">
-      </div>
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-noise"></div>
+    <div class="banner-art">\n      <img class="banner-showcase" src="image/banner/sky.png" alt="Featured artwork">\n    </div>
 
-      <div class="profile-details">
-        <div class="name-box">
-          <h1 class="profile-name">Aki</h1>
-          <span class="profile-sub">Script · Artist</span>
-        </div>
-
-        <div class="about-box">
-          <p>
-            I’m a MythicMobs scripter who focus on pixel animated items for games, Take a look!
-          </p>
-          <div class="socials">
-            <a href="https://x.com/aki_dev_art" target="_blank" rel="noopener" class="social-btn">Twitter</a>
-            <a href="https://www.youtube.com/@chiakiharuma" target="_blank" rel="noopener" class="social-btn">YouTube</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MAIN WORK SECTION: GROUPED BY RATIO (1x1, 2x1, 16x9) -->
-    <main class="work-container">
-      
-
-      <!-- 2x1 ROW -->
-      <section class="ratio-group">
-        <h2 class="ratio-title">Gallery</h2>
-        <div class="work-grid">
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/5.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Ingredient</p>
-              <p class="card-desc">8 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/6.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Plate</p>
-              <p class="card-desc">6 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/7.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Commission</p>
-              <p class="card-desc">9 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/8.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Dark Magic</p>
-              <p class="card-desc">7 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/13.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Eyes</p>
-              <p class="card-desc">4 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/9.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Verdant</p>
-              <p class="card-desc">12 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/1.gif" class="card-img" alt="Swift Potion">
-            <div class="card-overlay">
-              <p class="card-title">Ingot Vol2</p>
-              <p class="card-desc">25 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/2.gif" class="card-img" alt="Animated Ingot Vol 2">
-            <div class="card-overlay">
-              <p class="card-title">Ingot Vol1</p>
-              <p class="card-desc">25 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/3.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Runestone Vol2</p>
-              <p class="card-desc">24 items 4 variants</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/4.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Runestone Vol1</p>
-              <p class="card-desc">24 items 4 variants</p>
-            </div>
-          </div>
-
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/10.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Gems</p>
-              <p class="card-desc">7 items 4 varaints</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/11.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Frost</p>
-              <p class="card-desc">20 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/gif/12.gif" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Accessory</p>
-              <p class="card-desc">28 items</p>
-            </div>
-          </div>
-
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon1.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">11 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon2.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Resprite Icon</p>
-              <p class="card-desc">7 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon3.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">9 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon4.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">10 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon5.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">8 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon6.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">11 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon7.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Accessory</p>
-              <p class="card-desc">8 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon8.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Emoji</p>
-              <p class="card-desc">40 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon9.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">90 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon10.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Title</p>
-              <p class="card-desc">90 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon11.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Stat Icon</p>
-              <p class="card-desc">55 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon12.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Icon</p>
-              <p class="card-desc">90 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon13.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Rank</p>
-              <p class="card-desc">30 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon14.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Bow</p>
-              <p class="card-desc">12 items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon15.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Sword</p>
-              <p class="card-desc">6 Items</p>
-            </div>
-          </div>
-          <div class="work-card ratio-2x1">
-            <img src="image/png/2d_icon16.png" class="card-img" alt="Runestone">
-            <div class="card-overlay">
-              <p class="card-title">Star Icon</p>
-              <p class="card-desc"></p>5 items</p>
-            </div>
-          </div>
-
-
-
-
-
-        </div>
-      </section>
-
-
-    </main>
-
-  </div>
-</div>
-
-<!-- Lightbox Modal -->
-<div id="lightbox" role="dialog" aria-modal="true">
-  <div id="lightbox-inner">
-    <button id="lightbox-close">X</button>
-    <img id="lightbox-img" src="" alt="">
-    <div id="lightbox-meta">
-      <p id="lightbox-title"></p>
-      <p id="lightbox-desc"></p>
+    <div class="socials">
+      <a href="https://x.com/aki_dev_art" target="_blank" rel="noopener" class="social-btn" aria-label="Twitter / X">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.9 6.3L18.9 2Zm-1.2 18h1.9L7.4 4h-2l12.3 16Z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@chiakiharuma" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.5s-.23-1.64-.94-2.36c-.9-.94-1.9-.95-2.36-1C17 3 12 3 12 3h-.01s-5 0-8.19.14c-.46.05-1.46.06-2.36 1C.74 4.86.5 6.5.5 6.5S.26 8.42.26 10.35v1.28C.26 13.56.5 15.5.5 15.5s.23 1.64.93 2.36c.9.94 2.09.9 2.62 1C5.9 19 12 19 12 19s5.01-.01 8.2-.15c.46-.06 1.46-.06 2.36-1 .71-.72.94-2.36.94-2.36s.24-1.93.24-3.86v-1.28c0-1.93-.24-3.85-.24-3.85ZM9.75 14.02V7.98L15.5 11l-5.75 3.02Z"/></svg>
+      </a>
     </div>
   </div>
-</div>
 
-<script>
-(function () {
-  const lb      = document.getElementById('lightbox');
-  const lbImg   = document.getElementById('lightbox-img');
-  const lbClose = document.getElementById('lightbox-close');
-  const lbTitle = document.getElementById('lightbox-title');
-  const lbDesc  = document.getElementById('lightbox-desc');
-  const lbInner = document.getElementById('lightbox-inner');
-  const allCards = document.querySelectorAll('.work-card');
+  <!-- PROFILE, snapped directly below the banner -->
+  <div class="profile-block">
+    <div class="avatar">
+      <img src="image/profile/chiaki_profile.png" alt="Aki avatar">
+    </div>
+    <div class="name-block">
+      <div class="profile-name">Aki</div>
+      <div class="profile-sub">🖌️ Script &amp; Pixel Artist</div>
+    </div>
+  </div>
 
-  function openLightbox(card) {
-    const title = card.querySelector('.card-title') ? card.querySelector('.card-title').textContent : '';
-    const desc  = card.querySelector('.card-desc') ? card.querySelector('.card-desc').textContent : '';
-    const img   = card.querySelector('img.card-img');
+  <!-- PAGE CONTENT -->
+  <div class="page-content">
 
-    lbTitle.textContent = title;
-    lbDesc.textContent  = desc;
+    <p class="about-line">I'm an artist who focuses on pixel animated items for games — take a look!</p>
 
-    if (img && img.src) {
-      lbImg.src = img.src;
-      lbImg.alt = title;
+    <div class="filter-row">
+      <div class="filter-left" id="filterLeft">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill category-pill" data-filter="animated">Animated</button>
+        <button class="pill category-pill" data-filter="icons">Icons</button>
+        <button class="pill-add" id="addFilterBtn" aria-label="Show more categories">+</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">🎨 Gallery <span class="count" id="galleryCount">29 items</span></h2>
+      <div class="sort-pill">↕ Newest</div>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/5.gif" class="card-img" alt="Ingredient">
+        <div class="card-overlay"><p class="card-title">Ingredient</p><p class="card-desc">8 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/6.gif" class="card-img" alt="Plate">
+        <div class="card-overlay"><p class="card-title">Plate</p><p class="card-desc">6 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/7.gif" class="card-img" alt="Commission">
+        <div class="card-overlay"><p class="card-title">Commission</p><p class="card-desc">9 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/8.gif" class="card-img" alt="Dark Magic">
+        <div class="card-overlay"><p class="card-title">Dark Magic</p><p class="card-desc">7 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/13.gif" class="card-img" alt="Eyes">
+        <div class="card-overlay"><p class="card-title">Eyes</p><p class="card-desc">4 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/9.gif" class="card-img" alt="Verdant">
+        <div class="card-overlay"><p class="card-title">Verdant</p><p class="card-desc">12 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/1.gif" class="card-img" alt="Ingot Vol2">
+        <div class="card-overlay"><p class="card-title">Ingot Vol2</p><p class="card-desc">25 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/2.gif" class="card-img" alt="Ingot Vol1">
+        <div class="card-overlay"><p class="card-title">Ingot Vol1</p><p class="card-desc">25 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/3.gif" class="card-img" alt="Runestone Vol2">
+        <div class="card-overlay"><p class="card-title">Runestone Vol2</p><p class="card-desc">24 items · 4 variants</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/4.gif" class="card-img" alt="Runestone Vol1">
+        <div class="card-overlay"><p class="card-title">Runestone Vol1</p><p class="card-desc">24 items · 4 variants</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/10.gif" class="card-img" alt="Gems">
+        <div class="card-overlay"><p class="card-title">Gems</p><p class="card-desc">7 items · 4 variants</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/11.gif" class="card-img" alt="Frost">
+        <div class="card-overlay"><p class="card-title">Frost</p><p class="card-desc">20 items</p></div>
+      </div>
+      <div class="work-card" data-category="animated">
+        <img src="image/gif/12.gif" class="card-img" alt="Accessory">
+        <div class="card-overlay"><p class="card-title">Accessory</p><p class="card-desc">28 items</p></div>
+      </div>
+
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon1.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">11 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon2.png" class="card-img" alt="Resprite Icon">
+        <div class="card-overlay"><p class="card-title">Resprite Icon</p><p class="card-desc">7 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon3.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">9 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon4.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">10 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon5.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">8 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon6.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">11 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon7.png" class="card-img" alt="Accessory">
+        <div class="card-overlay"><p class="card-title">Accessory</p><p class="card-desc">8 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon8.png" class="card-img" alt="Emoji">
+        <div class="card-overlay"><p class="card-title">Emoji</p><p class="card-desc">40 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon9.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">90 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon10.png" class="card-img" alt="Title">
+        <div class="card-overlay"><p class="card-title">Title</p><p class="card-desc">90 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon11.png" class="card-img" alt="Stat Icon">
+        <div class="card-overlay"><p class="card-title">Stat Icon</p><p class="card-desc">55 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon12.png" class="card-img" alt="Icon">
+        <div class="card-overlay"><p class="card-title">Icon</p><p class="card-desc">90 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon13.png" class="card-img" alt="Rank">
+        <div class="card-overlay"><p class="card-title">Rank</p><p class="card-desc">30 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon14.png" class="card-img" alt="Bow">
+        <div class="card-overlay"><p class="card-title">Bow</p><p class="card-desc">12 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon15.png" class="card-img" alt="Sword">
+        <div class="card-overlay"><p class="card-title">Sword</p><p class="card-desc">6 items</p></div>
+      </div>
+      <div class="work-card" data-category="icons">
+        <img src="image/png/2d_icon16.png" class="card-img" alt="Star Icon">
+        <div class="card-overlay"><p class="card-title">Star Icon</p><p class="card-desc">5 items</p></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <div id="lightbox-inner">
+      <button id="lightbox-close">X</button>
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-meta">
+        <p id="lightbox-title"></p>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lightbox-img');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbDesc  = document.getElementById('lightbox-desc');
+    const lbInner = document.getElementById('lightbox-inner');
+    const allCards = document.querySelectorAll('.work-card');
+
+    function openLightbox(card) {
+      const title = card.querySelector('.card-title') ? card.querySelector('.card-title').textContent : '';
+      const desc  = card.querySelector('.card-desc') ? card.querySelector('.card-desc').textContent : '';
+      const img   = card.querySelector('img.card-img');
+
+      lbTitle.textContent = title;
+      lbDesc.textContent  = desc;
+
+      if (img && img.src) {
+        lbImg.src = img.src;
+        lbImg.alt = title;
+      }
+
+      lb.classList.add('open');
     }
 
-    lb.classList.add('open');
-  }
+    function closeLightbox() {
+      lb.classList.remove('open');
+    }
 
-  function closeLightbox() {
-    lb.classList.remove('open');
-  }
-
-  allCards.forEach(function(card) {
-    card.addEventListener('click', function() {
-      openLightbox(card);
+    allCards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        openLightbox(card);
+      });
     });
-  });
 
-  lbClose.addEventListener('click', closeLightbox);
-  lb.addEventListener('click', function(e) { if (!lbInner.contains(e.target)) closeLightbox(); });
-})();
-</script>
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', function(e) { if (!lbInner.contains(e.target)) closeLightbox(); });
+  })();
+
+  // ── Category filter ──
+  (function () {
+    const filterLeft = document.getElementById('filterLeft');
+    const addBtn      = document.getElementById('addFilterBtn');
+    const pills        = document.querySelectorAll('.pill[data-filter]');
+    const cards         = document.querySelectorAll('.work-card');
+    const countLabel    = document.getElementById('galleryCount');
+
+    addBtn.addEventListener('click', function () {
+      filterLeft.classList.toggle('expanded');
+    });
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        pills.forEach(function (p) { p.classList.remove('active'); });
+        pill.classList.add('active');
+
+        const filter = pill.dataset.filter;
+        let visible = 0;
+
+        cards.forEach(function (card) {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+
+        countLabel.textContent = visible + ' item' + (visible === 1 ? '' : 's');
+      });
+    });
+  })();
+  </script>
 
 </body>
 </html>
